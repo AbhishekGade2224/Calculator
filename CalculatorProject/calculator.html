@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Abhizzz Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #b3b3b3, #e6e6e6);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .Calculator-container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            width: 340px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.4),
+                        inset -2px -2px 5px rgba(255,255,255,0.1);
+            text-align: center;
+            color: white;
+        }
+
+        .app-title {
+            text-align: center;
+            color: #000000;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .brand-name {
+            text-align: right;
+            margin-right: 15px;
+            font-weight: bold;
+            color: #c0c0c0;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .calculator-screen {
+            width: 90%;
+            height: 60px;
+            font-size: 36px;
+            margin: 10px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #a8ff9e; /* green LCD display */
+            color: #000;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+        }
+
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .button {
+            font-size: 24px;
+            height: 60px;
+            width: 65px;
+            margin: 6px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-weight: bold;
+        }
+
+        /* Number buttons (gray) */
+        .button-spl {
+            background-color: #e0e0e0;
+            color: #000;
+            box-shadow: 0 3px #999;
+        }
+
+        /* Operation buttons (dark blue/gray) */
+        .button-special {
+            background-color: #4d4d4d;
+            color: white;
+            box-shadow: 0 3px #222;
+        }
+
+        /* Clear button (red) */
+        .button-clear {
+            background-color: #cc0000;
+            color: white;
+            width: 140px;
+            box-shadow: 0 3px #660000;
+        }
+
+        .button:active {
+            transform: translateY(3px);
+            box-shadow: 0 0 #666;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1 class="app-title">CASIO CALCULATOR</h1>
+        <div class="Calculator-container">
+            <p class="brand-name"><i>CASIO</i></p>
+            <input type="text" id="screen" class="calculator-screen" readonly />
+
+            <div class="button-container">
+                <button class="button button-spl">7</button>
+                <button class="button button-spl">8</button>
+                <button class="button button-spl">9</button>
+                <button class="button button-special">/</button>
+
+                <button class="button button-spl">4</button>
+                <button class="button button-spl">5</button>
+                <button class="button button-spl">6</button>
+                <button class="button button-special">x</button>
+
+                <button class="button button-spl">1</button>
+                <button class="button button-spl">2</button>
+                <button class="button button-spl">3</button>
+                <button class="button button-special">-</button>
+
+                <button class="button button-spl">0</button>
+                <button class="button button-special">.</button>
+                <button class="button button-special">=</button>
+                <button class="button button-special">+</button>
+
+                <button class="button button-clear">C</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let screen = document.getElementById('screen');
+        let buttons = document.querySelectorAll('button');
+        let screenValue = '';
+
+        for (let button of buttons) {
+            button.addEventListener('click', (e) => {
+                let buttonText = e.target.innerText;
+
+                if (buttonText === 'x') {
+                    buttonText = '*';
+                    screenValue += buttonText;
+                    screen.value = screenValue;
+                }
+                else if (buttonText === 'C') {
+                    screenValue = '';
+                    screen.value = '';
+                }
+                else if (buttonText === '=') {
+                    try {
+                        screen.value = eval(screenValue);
+                        screenValue = screen.value;
+                    } catch {
+                        screen.value = 'Error';
+                        screenValue = '';
+                    }
+                }
+                else {
+                    screenValue += buttonText;
+                    screen.value = screenValue;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
